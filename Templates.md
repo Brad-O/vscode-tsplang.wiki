@@ -1,0 +1,41 @@
+# Using these templates
+If `buffer.make(100)` then `domain.command(parameter)`
+
+### `command.ts` completions
+```ts
+export const completions: Array<CompletionItem> = [
+    {
+        kind: CompletionItemKind.Module,
+        label: 'domain'
+    },
+    {
+        data: { domains: ['domain'] },
+        documentation: {
+            kind: MarkupKind.Markdown,
+            value: '```lua\nfunction command(parameter)\n```\n\
+\n\
+domain.function(parameter)\n\
+\n\
+Description'
+        },
+        kind: CompletionItemKind.Function,
+        label: 'command'
+    },
+]
+```
+
+### `command.ts` signatures
+```ts
+export const signatures: Array<SignatureInformation> = [
+    {
+        documentation: undefined,
+        label: 'command(parameter)',
+        parameters: [
+            {
+                documentation: 'description of parameter',
+                label: 'parameter',
+            },
+        ],
+    },
+]
+```
