@@ -39,3 +39,19 @@ export const signatures: Array<SignatureInformation> = [
     },
 ]
 ```
+Or, if Markdown is required in the parameter documentation, use:
+```ts
+    {
+        documentation: undefined,
+        label: 'command(parameter)',
+        parameters: [
+            {
+                documentation: {
+                    kind: MarkupKind.Markdown,
+                    value: 'description of parameter',
+                },
+                label: 'parameter',
+            },
+        ],
+    },
+```
