@@ -14,7 +14,7 @@ export const completions: Array<CompletionItem> = [
             kind: MarkupKind.Markdown,
             value: '```lua\nfunction command(parameter)\n```\n\
 \n\
-domain.function(parameter)\n\
+domain.command(parameter)\n\
 \n\
 Description'
         },
