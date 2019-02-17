@@ -1,4 +1,4 @@
-# All about the provider’s _command_.ts files
+# All about the provider’s command.ts files
 All information about what a command or namespace does is stored in .ts files at `\server\src\instrument\provider\command.ts`.  where `command` is the name of the specific command, e.g. `buffer` or `smu`.  
 
 ## Purpose
