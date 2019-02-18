@@ -29,7 +29,7 @@ Description'
 export const signatures: Array<SignatureInformation> = [
     {
         documentation: undefined,
-        label: 'command(parameter)',
+        label: 'domain.command(parameter)',
         parameters: [
             {
                 documentation: 'description of parameter',
@@ -43,7 +43,7 @@ Or, if Markdown is required in the parameter documentation, use:
 ```ts
     {
         documentation: undefined,
-        label: 'command(parameter)',
+        label: 'domain.command(parameter)',
         parameters: [
             {
                 documentation: {
