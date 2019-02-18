@@ -79,3 +79,6 @@ Here we’re saying which commands in the `buffer` namespace are used by this in
 `buffer.make` also includes the `signatureExclusives` key to show that at least one of its arguments takes an enumeration as an argument. The `parameters` key describes the exact limitations with a zero indexed number representing which position the argument is in, and then the name of the enumerator that hold the options for the argument, in this case `bufferEnumStyle`.  You could repeat the `parameters` key for multiple exclusive arguments.  Looking at the documentation, the full syntax is `buffer.make(size, bufferStyle)`.
 
 Finally, the enumerations we declared above are attached to the namespace with the `enums` key.  The namespace ends with a `label` key that will actually be seen by the user.  The `label` keys always contain the names that are seen by users, the names of variables (like `Buffer` being the name of the namespace) are only used in the backend.
+
+## Footer
+Each `index.ts` file ends with two final functions: `getApiSpec()` and `getInstrumentSpec()`.  Each namespace must be listed in the return of `getApiSpec()` to be used by the extension.  
