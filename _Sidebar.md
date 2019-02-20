@@ -8,5 +8,5 @@ Contributing:
 * [License Agreement](license)
 * [instrument/index.ts](instrument-index-files)
 * [provider/domain.ts](Provider-Domain-files)
-* [provider/domain-enum.ts](Provider-Command-Enum-files)
+* [provider/domain-enum.ts](Provider-Domain-Enum-files)
 * [Multiple domains](Dealing-with-multiple-domains)
