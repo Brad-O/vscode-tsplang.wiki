@@ -8,7 +8,7 @@ import { CompletionItemKind, MarkupKind } from 'vscode-languageserver'
 import { CompletionItem, SignatureInformation } from '../../decorators'
 ```
 The command information is then stored in two different structures in the file: `completions` and `signatures`.  These are the only two complete objects in the file and each part of the command has a place in both structures.  Let’s look at the `completions` structure first.  We’ll use an excerpt from `buffer.ts` as an example.
-### The `completions` structure
+### The `CompletionItem` structure
 ```ts
 export const completions: Array<CompletionItem> = [
     {
@@ -38,7 +38,7 @@ This part of the structure ends with a `kind` key identifying the preceding keys
 
 The code in this second pair of brackets is repeated for each command or function in a namespace, changing `label` and `value` in `documentation` for each. You then have a complete `completions` structure.
 
-### The `signatures` structure
+### The `SignatureInformation` structure
 The `signatures` structure stores the documentation on what the arguments of a function are. Let’s again take an excerpt from the `buffer.ts` file, this time looking at the signature for `buffer.make()`.
 ```ts
 export const signatures: Array<SignatureInformation> = [
