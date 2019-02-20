@@ -1,44 +1,34 @@
-# Structure of `domain.ts` files
 Each `domain.ts` file requires a header after the License statement in the form:
 ```ts
 'use strict'
 
 import { CompletionItemKind, MarkupKind } from 'vscode-languageserver'
-
+import { InstrumentSpec } from '..'
 import { CompletionItem, SignatureInformation } from '../../decorators'
 ```
-The command information is then stored in two different structures in the file: `completions` and `signatures`.  These are the only two complete objects in the file and each part of the command has a place in both structures.  Let’s look at the `completions` structure first.  We’ll use an excerpt from `buffer.ts` as an example.
-### The `CompletionItem` structure
+The command information is then stored in three different structures in the file: `completionDocs`, `completions` and `signatures`.
+
+## The `completionDocs` item
+This item is used to store documentation that needs to reference an instruments specifications.
 ```ts
-export const completions: Array<CompletionItem> = [
-    {
-        kind: CompletionItemKind.Module,
-        label: 'buffer'
-    },
-    {
-        data: { domains: ['buffer'] },
-        documentation: {
-            kind: MarkupKind.Markdown,
-            value: '```lua\nfunction clearstats(bufferVar)\n```\n\nbuffer.clearstats([bufferVar])\n\
+export const completionDocs: Map<string, MarkupContentCallback> = new Map([
+    [
+        'domain.command',
+        (spec: InstrumentSpec): MarkupContent => MarkupContent`\
+\`\`\`lua\ndomain.command\n\`\`\`\n\
 \n\
-Clear the statistical information associated with the specified buffer without clearing the readings.'
-        },
-        kind: CompletionItemKind.Function,
-        label: 'clearstats'
-    },
-]
-``` 
-This structure stores the pop-up that appears while autocompleting the command. After declaring the structure with `export const completions: Array<CompletionItem>` the first block with `kind: CompletionItemKind.Module` identifies the structure as the autocomplete options for the `buffer` namespace. 
+Documentation.
+\n\
+A spec range: ${spec.item.table[0]} to ${spec.item.table[spec.item.table.length - 1]}\
+A spec number: ${spec.item.name}\
+`
+    ],
+])
+```
 
-If you look at the `buffer-write.ts` file, you’ll notice that there is another key stored in this first part of the `completions` structure: `data: { domains: ['buffer'] }`, and the label key reads `write`.  This denotes that `write` exists as a sub-namespace of `buffer`.
 
-The next part of the structure begins with `data: { domains: ['buffer'] }` and stores all the text that comes with the autocomplete pop-up. The `documentation` key is the most important here as that is what the user sees. It starts with a code block of the function syntax, identified as lua code so that it appears to user in the same way the actual tsp code will.  After the code block, the function syntax is repeated, this time in plain text with `[]` identifying which parameters are optional.  Finally descriptive text is provided, largely pulled from an instrument’s reference manual. It is appropriate to use this area to give any pertinent restrictions on using the function to the user.
 
-This part of the structure ends with a `kind` key identifying the preceding keys as making up a function, and then the `label` key that is the name of the function as a user would type it.
-
-The code in this second pair of brackets is repeated for each command or function in a namespace, changing `label` and `value` in `documentation` for each. You then have a complete `completions` structure.
-
-### The `SignatureInformation` structure
+## The `SignatureInformation` item
 The `signatures` structure stores the documentation on what the arguments of a function are. Let’s again take an excerpt from the `buffer.ts` file, this time looking at the signature for `buffer.make()`.
 ```ts
 export const signatures: Array<SignatureInformation> = [
