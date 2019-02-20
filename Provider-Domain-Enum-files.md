@@ -1,5 +1,5 @@
 
-# The `CompletionItem` item
+## The `CompletionItem` item
 ```ts
 export const completions: Array<CompletionItem> = [
     {
