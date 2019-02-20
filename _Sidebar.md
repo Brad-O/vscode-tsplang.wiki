@@ -7,4 +7,4 @@ Contributing:
 * [instrument/index.ts](instrument-index)
 * [provider/domain.ts](provider-command)
 * [provider/domain-enum.ts](provider-command-enum)
-* [provider/domain1-domain2.ts](provider-domain1-domain2)
+* [Multiple domains](multiple-domains)
