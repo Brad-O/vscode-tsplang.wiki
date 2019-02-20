@@ -5,7 +5,7 @@
 
 Contributing:
 * [License Agreement](license)
-* [instrument/index.ts](instrument-index)
-* [provider/domain.ts](provider-command)
-* [provider/domain-enum.ts](provider-command-enum)
-* [Multiple domains](multiple-domains)
+* [instrument/index.ts](instrument-index-files)
+* [provider/domain.ts](Provider-Domain-files)
+* [provider/domain-enum.ts](Provider-Command-Enum-files)
+* [Multiple domains](Dealing-with-multiple-domains)
