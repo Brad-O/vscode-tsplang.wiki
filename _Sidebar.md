@@ -3,6 +3,7 @@ The structure:
 * [Overview](overview)
 * [What is __ for?](purpose)
 * [File Structure](file-structure)
+* [Conventions](Conventions)
 
 Contributing:
 * [License Agreement](license)
