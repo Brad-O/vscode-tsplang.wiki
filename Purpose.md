@@ -1,0 +1,8 @@
+# The Provider `domain.ts` files
+All information about what a command or namespace does is stored in .ts files at `\server\src\instrument\provider\domain.ts`.  where `domain` is the namespace where specific commands are stored, e.g. `buffer` or `smu`.  
+
+## Purpose
+This information is stored in provider so that each instrument can pull only the commands and namespaces it uses from a central location (via the `instrument.ts` file). `domain.ts` files store the autocomplete pop-up text for commands as well as information on which arguments of a function are limited to an enumerator i.e. when defining a buffer style, you’re limited to describing it with `buffer.STYLE_*` enumerations.  The information on the enumerators are stored in a separate file at `domain-enum.ts`.  
+
+# The Provider `domain-enum.ts` files
+Each command namespace needs a separate `domain.ts` file as well as `domain-enum.ts` file if the namespace includes enumerators.  For example: `smu-enums.ts` is a separate file to store the enumerators for the `smu` namespace. i.e. `smu.ON`, `smu.OFFMODE_HIGHZ`, etc.
