@@ -2,6 +2,7 @@
 * [Background](background)
 * [Overview](overview)
 * [File Structure](file-structure)
+* [How to read these templates](How-to)
 
 Contributing:
 * [License Agreement](license)
