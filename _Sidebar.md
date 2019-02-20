@@ -1,2 +1,2 @@
-The structure:
+The structure:\
 [`command.ts`](command.ts)
