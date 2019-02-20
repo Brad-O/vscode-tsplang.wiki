@@ -147,6 +147,8 @@ Each command namespace needs a separate `domain.ts` file as well as `domain-enum
 # The Provider `domain1-domain2.ts` files
 A provider file can only provide one "level" of namespace at a time. This may seem like a disadvantage but it greatly helps with segmenting commands. For example: `smu.ts` is a different file from `smu-source.ts` because there exist commands in the form `smu.command` as well as `smu.source.command`.  Each file represents a different namespace.
 
+See the [multiple domains page](Dealing-with-multiple-domains) for more information.
+
 # The instrument `index.ts` files
 
 All the information on what commands and enumerations an instrument uses are stored in a typescript file, `index.ts`, at: `\server\src\instrument\modelNumber\index.ts`.  Where `modelNumber` is the model number of a particular instrument.
