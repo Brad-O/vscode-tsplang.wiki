@@ -1,8 +1,8 @@
-[The structure](structure):
+The structure:
 * [Background](background)
 * [Overview](overview)
+* [What is __ for?](purpose)
 * [File Structure](file-structure)
-* [How to read these templates](How-to)
 
 Contributing:
 * [License Agreement](license)
