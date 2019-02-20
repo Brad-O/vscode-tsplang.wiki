@@ -1,11 +1,3 @@
-## Header
-All instrument index.ts files must use the following header after the license statement:
-```
-'use strict'
-
-import { ApiSpec, ExclusiveCompletionApiSpec, InstrumentSpec } from '..'
-```
-
 ## Structure
 The information on which commands an instrument uses are stored as constants of the type `ApiSpec`, the structure of the `index.ts` file is to provide these constants. 
 
