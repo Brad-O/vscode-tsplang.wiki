@@ -6,3 +6,6 @@ This information is stored in provider so that each instrument can pull only the
 
 # The Provider `domain-enum.ts` files
 Each command namespace needs a separate `domain.ts` file as well as `domain-enum.ts` file if the namespace includes enumerators.  For example: `smu-enums.ts` is a separate file to store the enumerators for the `smu` namespace. i.e. `smu.ON`, `smu.OFFMODE_HIGHZ`, etc.
+
+# The Provider `domain1-domain2.ts` files
+A provider file can only provide one "level" of namespace at a time. This may seem like a disadvantage but it greatly helps with segmenting commands. For example: `smu.ts` is a different file from `smu-source.ts` because there exist commands in the form `smu.command` as well as `smu.source.command`.  Each file represents a different namespace.
