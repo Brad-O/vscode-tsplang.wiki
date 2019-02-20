@@ -1,7 +1,10 @@
-The structure:
+[The structure](structure):
+* [Background](background)
 * [Overview](overview)
-* [provider/command.ts](provider-command.ts)
-* [instrument/index.ts](instrument-index.ts)
-
+* [File Structure](file-structure)
 
 Contributing:
+* [instrument/index.ts](instrument-index)
+* [provider/domain.ts](provider-command)
+* [provider/domain-enum.ts](provider-command-enum)
+* [provider/domain1-domain2.ts](provider-domain1-domain2)
