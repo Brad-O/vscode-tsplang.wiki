@@ -7,6 +7,7 @@ The structure:
 
 Contributing:
 * [License Agreement](license)
+* [Headers](headers)
 * [instrument/index.ts](instrument-index-files)
 * [provider/domain.ts](Provider-Domain-files)
 * [provider/domain-enum.ts](Provider-Domain-Enum-files)
